@@ -10,10 +10,10 @@ import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.predicates.entity.MovementPredicate;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -39,21 +39,19 @@ public final class ModifyEnchantmentsHandler {
         // NO-OP
     }
 
-    public static boolean modifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, RegistryOps.RegistryInfoLookup lookup) {
+    public static void onModifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, HolderGetter.Provider lookup) {
         if (key == Enchantments.FROST_WALKER) {
-            return modifyFrostWalker(builder);
+            modifyFrostWalker(builder);
         } else if (key == Enchantments.POWER) {
-            return modifyPower(builder);
+            modifyPower(builder);
         } else if (key == Enchantments.CHANNELING) {
-            return modifyChanneling(builder, lookup);
-        } else {
-            return false;
+            modifyChanneling(builder, lookup);
         }
     }
 
-    private static boolean modifyFrostWalker(Enchantment.Builder builder) {
+    private static void modifyFrostWalker(Enchantment.Builder builder) {
         if (!UniversalEnchants.CONFIG.get(CommonConfig.class).betterFrostWalker) {
-            return false;
+            return;
         }
 
         // Allow frost walker to replace sea vegetation and itself, also remove on ground check to enable jump-sprinting across water.
@@ -74,23 +72,21 @@ public final class ModifyEnchantmentsHandler {
         builder.withEffect(EnchantmentEffectComponents.TICK, replaceDisk,
                 // has a chance of about 90% to tick at least once every second, which should be enough
                 LootItemRandomChanceCondition.randomChance(0.1F));
-        return true;
     }
 
-    private static boolean modifyPower(Enchantment.Builder builder) {
+    private static void modifyPower(Enchantment.Builder builder) {
         if (!UniversalEnchants.CONFIG.get(CommonConfig.class).betterPower) {
-            return false;
+            return;
         }
 
         // Remove the arrow entity type check, so this also works for tridents.
         builder.getEffectsList(EnchantmentEffectComponents.DAMAGE).clear();
         builder.withEffect(EnchantmentEffectComponents.DAMAGE, new AddValue(LevelBasedValue.perLevel(0.5F)));
-        return true;
     }
 
-    private static boolean modifyChanneling(Enchantment.Builder builder, RegistryOps.RegistryInfoLookup lookup) {
+    private static void modifyChanneling(Enchantment.Builder builder, HolderGetter.Provider lookup) {
         if (!UniversalEnchants.CONFIG.get(CommonConfig.class).betterChanneling) {
-            return false;
+            return;
         }
 
         // Allow entities attacking with a mace. Must be a smash attack; that is copied from the Wind Burst enchantment.
@@ -118,6 +114,5 @@ public final class ModifyEnchantmentsHandler {
                                 ConstantFloat.of(5.0F),
                                 ConstantFloat.of(1.0F))),
                 condition);
-        return true;
     }
 }

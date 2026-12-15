@@ -1,6 +1,5 @@
 package fuzs.universalenchants.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
 import fuzs.universalenchants.common.UniversalEnchants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,9 +9,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
 public class ModRegistry {
-    static final TagFactory TAGS = TagFactory.make(UniversalEnchants.MOD_ID);
-    public static final TagKey<Block> FROSTED_ICE_REPLACEABLES_BLOCK_TAG = TAGS.registerBlockTag(
-            "frosted_ice_replaceables");
+    public static final TagKey<Block> FROSTED_ICE_REPLACEABLES_BLOCK_TAG = TagKey.create(Registries.BLOCK,
+            UniversalEnchants.id("frosted_ice_replaceables"));
 
     public static void bootstrap() {
         // NO-OP

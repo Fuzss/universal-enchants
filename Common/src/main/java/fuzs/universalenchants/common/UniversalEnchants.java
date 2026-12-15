@@ -9,11 +9,13 @@ import fuzs.puzzleslib.common.api.core.v1.context.PayloadTypesContext;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.*;
 import fuzs.puzzleslib.common.api.event.v1.level.BlockEvents;
+import fuzs.puzzleslib.common.api.event.v1.server.ModifyEnchantmentsCallback;
 import fuzs.puzzleslib.common.api.event.v1.server.ServerResourcesLoadCallback;
 import fuzs.universalenchants.common.config.CommonConfig;
 import fuzs.universalenchants.common.config.ServerConfig;
 import fuzs.universalenchants.common.handler.BetterEnchantsHandler;
 import fuzs.universalenchants.common.handler.ItemCompatHandler;
+import fuzs.universalenchants.common.handler.ModifyEnchantmentsHandler;
 import fuzs.universalenchants.common.init.ModRegistry;
 import fuzs.universalenchants.common.network.ClientboundStopUsingItemMessage;
 import net.minecraft.core.HolderLookup;
@@ -61,6 +63,7 @@ public class UniversalEnchants implements ModConstructor {
     }
 
     private static void registerEventHandlers() {
+        ModifyEnchantmentsCallback.EVENT.register(ModifyEnchantmentsHandler::onModifyEnchantment);
         ServerResourcesLoadCallback.EVENT.register(ItemCompatHandler::onServerResourcesLoad);
         UseItemEvents.TICK.register(ItemCompatHandler::onUseItemTick);
         LivingHurtCallback.EVENT.register(BetterEnchantsHandler::onLivingHurt);

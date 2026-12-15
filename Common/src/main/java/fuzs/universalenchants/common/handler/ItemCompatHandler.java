@@ -15,7 +15,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -49,7 +48,7 @@ public class ItemCompatHandler {
             EquipmentSlotGroup.ARMOR);
     private static final ThreadLocal<Unit> IS_BLOCKING_WITH_SHIELD = new ThreadLocal<>();
 
-    public static void onServerResourcesLoad(ReloadableServerResources serverResources, RegistryAccess registries) {
+    public static void onServerResourcesLoad(RegistryAccess registries) {
         onTagsUpdated(registries);
     }
 
