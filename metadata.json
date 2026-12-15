@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "mod": {
         "id": "universalenchants",
         "group": "fuzs.universalenchants",
         "name": "Universal Enchants",
-        "version": "26.3.2",
+        "version": "26.4.0",
         "authors": [
             "Fuzs"
         ],
